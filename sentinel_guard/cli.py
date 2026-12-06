@@ -6,6 +6,7 @@ import sys
 
 from sentinel_guard import __version__
 from sentinel_guard.audit import findings_as_dicts, run_audit
+from sentinel_guard.response import INCIDENT_RESPONSE_STEPS
 
 
 def main() -> int:
@@ -14,8 +15,20 @@ def main() -> int:
         description="Run read-only security checks on this Linux device.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    parser.add_argument("--json", action="store_true", help="Print findings as JSON.")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="Print audit findings as JSON.")
+    output.add_argument(
+        "--incident-response",
+        action="store_true",
+        help="Print a safe incident-response checklist without running the audit.",
+    )
     args = parser.parse_args()
+
+    if args.incident_response:
+        print("Incident-response checklist")
+        for step in INCIDENT_RESPONSE_STEPS:
+            print(f"\n{step}")
+        return 0
 
     findings = run_audit()
     if args.json:

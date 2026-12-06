@@ -14,6 +14,7 @@ From a checkout:
 ```sh
 python -m sentinel_guard.cli
 python -m sentinel_guard.cli --json
+python -m sentinel_guard.cli --incident-response
 ```
 
 Or install the project in a virtual environment:
@@ -22,15 +23,16 @@ Or install the project in a virtual environment:
 python -m pip install .
 sentinel-guard
 sentinel-guard --json
+sentinel-guard --incident-response
 ```
 
-The audit only reads local status information; it does not change firewall settings, kill processes, delete files, contact remote hosts, or launch counterattacks. `unknown` means a check could not verify its result, not that the device is safe or infected.
+The audit only reads local status information; it does not change firewall settings, kill processes, delete files, contact remote hosts, or launch counterattacks. `unknown` means a check could not verify its result, not that the device is safe or infected. The incident-response option only prints general defensive guidance.
 
 For suspicious social messages, see [the manual account-safety workflow](docs/social-account-safety.md). Automated monitoring and blocking for Instagram, Telegram, or WhatsApp are not included.
 
 ## Limitations
 
-This is a focused baseline checker, not antivirus, incident-response software, or an AI model trained to identify every attack. It does not inspect message contents or claim to detect all malware. If compromise is suspected, use a trusted security product, review account sessions from official services, and seek qualified incident-response help. Avoid counterattacks: IP addresses can be shared, spoofed, or unrelated to the person responsible.
+This is a focused baseline checker, not antivirus, forensic software, or an AI model trained to identify every attack. It does not inspect message contents or claim to detect all malware. If compromise is suspected, follow the [incident-response guide](docs/incident-response.md), review account sessions from official services, and seek qualified incident-response help. Avoid counterattacks: IP addresses can be shared, spoofed, or unrelated to the person responsible.
 
 ## Tests
 

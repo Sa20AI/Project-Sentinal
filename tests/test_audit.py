@@ -1,7 +1,10 @@
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from unittest.mock import patch
 
 from sentinel_guard.audit import _firewall_status, parse_proc_tcp
+from sentinel_guard.cli import main
 
 
 class ParseProcTcpTests(unittest.TestCase):
@@ -45,6 +48,21 @@ class FirewallStatusTests(unittest.TestCase):
 
         self.assertEqual(finding.status, "warning")
         self.assertIn("inactive", finding.summary)
+
+
+class IncidentResponseCliTests(unittest.TestCase):
+    @patch("sentinel_guard.cli.run_audit")
+    @patch("sys.argv", ["sentinel-guard", "--incident-response"])
+    def test_prints_checklist_without_running_audit(self, run_audit) -> None:
+        output = StringIO()
+
+        with redirect_stdout(output):
+            result = main()
+
+        self.assertEqual(result, 0)
+        run_audit.assert_not_called()
+        self.assertIn("Preserve evidence", output.getvalue())
+        self.assertIn("Do not trace or attack an IP address", output.getvalue())
 
 
 if __name__ == "__main__":
